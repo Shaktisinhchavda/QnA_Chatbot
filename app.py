@@ -16,7 +16,7 @@ prompt = ChatPromptTemplate.from_messages(
 )
 
 def get_response(question, api_key=None, model=None, max_tokens=None, temperature=None):
-    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", api_key=GEM_API)
+    llm = ChatGoogleGenerativeAI(model=model, api_key=api_key)
     output_parser = StrOutputParser()
     chain = prompt|llm|output_parser
     answer = chain.invoke({"question": question})
@@ -28,7 +28,7 @@ api_key=st.sidebar.text_input("API Key:",type="password")
 llm = st.sidebar.selectbox("Model:",["gemini-2.0-flash","gemini-2.5-flash","gemini-1.0"])
 temperature=st.sidebar.slider("Temperature:",0.0,1.0,0.7,0.1)
 max_tokens=st.sidebar.slider("Max Tokens:",100,500,300,50)
-st.write("Ask me anythhing)")
+st.write("Ask me anything)")
 user_input = st.text_input("Your Question:")
 if user_input:
     response = get_response(user_input, api_key=api_key, model=llm, max_tokens=max_tokens, temperature=temperature)
